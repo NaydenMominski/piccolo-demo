@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админ: стаи | Piccolo Boutique Hotel</title>
+  <meta name="description" content="Примерна админ страница за стаите.">
+  <!-- Демо: търсачките не трябва да го индексират. Махни реда за истинския сайт. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin">
+  <header class="admin-top">
+    <h1>Стаи</h1>
+    <a href="rooms.html">Виж страницата „Стаи“</a>
+  </header>
+  <p class="admin-note">Демо без вход с парола. Промените се пазят само в този браузър. За да ги видят всички посетители, изтегли файла със стаите и замени с него <code>assets/js/rooms-data.js</code> в сайта.</p>
+  <div class="admin-grid">
+    <section class="admin-list" aria-label="Списък със стаи">
+      <button class="btn btn-gold" type="button" id="new-room">Добави стая</button>
+      <ul id="list"></ul>
+      <div class="admin-tools">
+        <button class="btn" type="button" id="export">Изтегли файла със стаите</button>
+        <button class="link" type="button" id="reset">Върни първоначалните стаи</button>
+      </div>
+    </section>
+    <form id="edit" novalidate>
+      <h2 id="edit-title" tabindex="-1"></h2>
+      <div class="fields">
+        <div class="field full"><label for="f-name">Име на стаята</label><input id="f-name" type="text" maxlength="80"></div>
+        <div class="field full"><label for="f-desc">Описание</label><textarea id="f-desc" maxlength="1000"></textarea></div>
+        <div class="field"><label for="f-price">Цена на нощувка в евро</label><input id="f-price" type="number" min="1" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="f-guests">Най-много гости</label><input id="f-guests" type="number" min="1" max="20" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="f-size">Площ в кв. м</label><input id="f-size" type="number" min="1" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="f-bed">Легло</label><input id="f-bed" type="text" maxlength="80"></div>
+        <div class="field full"><label for="f-amenities">Включено</label><input id="f-amenities" type="text" aria-describedby="am-help"><small id="am-help">Раздели ги със запетая, например: Закуска, Климатик</small></div>
+        <div class="field full"><label for="f-photos">Снимки</label><ul class="photos" id="photos"></ul><input id="f-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>Първата снимка е основната.</small></div>
+        <label class="check full"><input id="f-visible" type="checkbox"> Показвай стаята в сайта</label>
+      </div>
+      <div class="admin-actions">
+        <button class="btn btn-gold" type="submit">Запази стаята</button>
+        <button class="link danger" type="button" id="delete">Изтрий стаята</button>
+      </div>
+    </form>
+  </div>
+  <p class="toast" id="toast" role="status"></p>
+  <script src="assets/js/rooms-data.js"></script>
+  <script src="assets/js/rooms.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
