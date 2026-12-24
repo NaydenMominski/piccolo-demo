@@ -274,5 +274,6 @@ h3 { font-size: 1.5rem; }
   .gallery { grid-template-columns: 1fr; }
   .gallery li, .gallery li.big, .gallery li.half, .gallery.filtered li { grid-column: auto; grid-row: auto; }
   .foot-main { flex-direction: column; align-items: flex-start; }
+  .foot-contact { font-size: clamp(.85rem, 3.7vw, 1.0625rem); }
 }
 @media (max-width: 480px) { .fields { grid-template-columns: 1fr; } }
